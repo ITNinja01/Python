@@ -18,6 +18,11 @@
       "id": "bb028b71-5f22-4756-b371-113c37e197fd",
       "type": "markdown",
       "source": "# Your PowerShell vs. Python toolbelt\r\n## PowerShell\tPython equivalent\r\n-   Get-Help Get-Process -Examples\tSearch the web/docs for Python examples\r\n-   Get-Member\tdir() and type()\r\n-   Get-Command\tdir(module) (roughly)\r\n-   Tab completion\tVS Code IntelliSense\r\n-   PowerShell Gallery examples\tPyPI project documentation and GitHub examples"
+    },
+    {
+      "id": "c1b6a48a-17f0-4b9d-9e40-e2e9be3a138f",
+      "type": "markdown",
+      "source": "## Debugging: inspect object fields\r\n\r\nUse `dir(value)` to inspect the attributes and methods available on an object. For dictionaries and dict-like objects, `value.keys()` lists available keys. For example, `print(article.keys())` can help discover which fields a parsed RSS entry provides."
     }
   ]
 }

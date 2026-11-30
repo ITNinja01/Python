@@ -1,52 +1,19 @@
-from dataclasses import dataclass
-from typing import List, Optional
-import xml.etree.ElementTree as ET
+import feedparser
 
-import requests
+# The TechCrunch RSS feed URL used as the data source.
+url = 'https://techcrunch.com/feed/'
 
-@dataclass
-class TechCrunchArticle:
-    title: Optional[str]
-    link: Optional[str]
-    description: Optional[str]
-    published: Optional[str]
+# Parse the remote feed into a feed object and a list of article entries.
+feed = feedparser.parse(url)
 
+# Display the feed name before listing its articles.
+print(f"Feed: {feed.feed.title}")
 
-def _local_name(tag: str) -> str:
-    return tag.rsplit("}", 1)[-1]
-
-
-def _child_text(element: ET.Element, name: str) -> Optional[str]:
-    for child in element:
-        if _local_name(child.tag) == name:
-            return child.text
-    return None
-
-
-def get_articles() -> List[TechCrunchArticle]:
-    response = requests.get("https://techcrunch.com/feed/", timeout=30)
-    response.raise_for_status()
-    root = ET.fromstring(response.content)
-
-    channel = next(
-        (child for child in root if _local_name(child.tag) == "channel"),
-        root,
-    )
-    return [
-        TechCrunchArticle(
-            title=_child_text(item, "title"),
-            link=_child_text(item, "link"),
-            description=_child_text(item, "description"),
-            published=_child_text(item, "pubDate"),
-        )
-        for item in channel
-        if _local_name(item.tag) == "item"
-    ]
-
-if __name__ == "__main__":
-    for article in get_articles():
-        print()
-        print(article.title)
-        print(article.description)
-        print(article.published)
-        print(article.link)
+# Show the five most recent entries returned by the feed.
+for article in feed.entries[:5]:
+    print()
+    print(f"Title: {article.title}")
+    print(f"Summary: {article.summary}")
+    print(f"Published: {article.published}")
+    print(f"Link: {article.link}")
+    print()
